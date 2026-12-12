@@ -50,73 +50,73 @@ zh:
   metric:
     visitors: 访客
     visits: 访问次数
-    views: 浏览页面
+    views: 页面浏览量
   audience:
     human: 访客
     suspect: 疑似机器人
     declared: 声明的机器人
   api_outcome:
-    ok: 已回答
-    client_error: 拒绝
-    limited: 速率限制
-    server_error: 失败
+    ok: 服务成功
+    client_error: 请求被拒绝
+    limited: 请求受限
+    server_error: 服务器错误
   api_metric:
-    calls: 调用
-    client_errors: 拒绝
-    limited: 速率限制
-    server_errors: 失败
+    calls: 调用次数
+    client_errors: 请求被拒绝
+    limited: 请求受限
+    server_errors: 服务器错误
     cached: 来自缓存
     average_ms: 平均时间
-    max_ms: 最长
-    clients: 调用者
+    max_ms: 最长时间
+    clients: 呼叫者
 
 ar:
   metric:
-    visitors: الزوار
-    visits: الزيارات
-    views: 'الصفحات المعروضة'
+    visitors: زوار
+    visits: زيارات
+    views: 'مشاهدات الصفحات'
   audience:
     human: أشخاص
     suspect: 'روبوتات مشتبه بها'
     declared: 'روبوتات معلنة'
   api_outcome:
-    ok: 'تم الرد'
-    client_error: مرفوض
-    limited: 'تم تحديد المعدل'
-    server_error: فشل
+    ok: 'تمت الخدمة'
+    client_error: مرفوضة
+    limited: محدودة
+    server_error: فشلت
   api_metric:
-    calls: المكالمات
-    client_errors: مرفوض
-    limited: 'تم تحديد المعدل'
-    server_errors: فشل
-    cached: 'من التخزين المؤقت'
-    average_ms: 'متوسط الوقت'
+    calls: مكالمات
+    client_errors: مرفوضة
+    limited: محدودة
+    server_errors: فشلت
+    cached: 'من الذاكرة المؤقتة'
+    average_ms: 'الوقت المتوسط'
     max_ms: الأطول
-    clients: المتصلون
+    clients: المستدعين
 
 hi:
   metric:
-    visitors: दर्शक
+    visitors: आगंतुक
     visits: दौरे
-    views: 'पृष्ठ देखे गए'
+    views: 'पृष्ठ दृश्य'
   audience:
     human: लोग
     suspect: 'संदिग्ध रोबोट'
     declared: 'घोषित रोबोट'
   api_outcome:
-    ok: 'उत्तर दिया गया'
+    ok: सफल
     client_error: अस्वीकृत
-    limited: 'दर सीमा'
+    limited: सीमित
     server_error: असफल
   api_metric:
-    calls: कॉल्स
+    calls: कॉल
     client_errors: अस्वीकृत
-    limited: 'दर सीमा'
+    limited: सीमित
     server_errors: असफल
     cached: 'कैश से'
     average_ms: 'औसत समय'
     max_ms: 'सबसे लंबा'
-    clients: कॉलर
+    clients: 'कॉल करने वाले'
 
 he:
   metric:
@@ -128,18 +128,18 @@ he:
     suspect: 'רובוטים חשודים'
     declared: 'רובוטים מוצהרים'
   api_outcome:
-    ok: נענה
-    client_error: נדחה
-    limited: 'מגבלת קצב'
+    ok: בוצע
+    client_error: נדחו
+    limited: מוגבלים
     server_error: נכשל
   api_metric:
     calls: שיחות
-    client_errors: נדחה
-    limited: 'מגבלת קצב'
+    client_errors: נדחו
+    limited: מוגבלים
     server_errors: נכשל
     cached: מהמטמון
     average_ms: 'זמן ממוצע'
-    max_ms: 'הכי ארוך'
+    max_ms: 'הארוך ביותר'
     clients: מזמינים
 
 fa:
@@ -152,63 +152,63 @@ fa:
     suspect: 'ربات‌های مشکوک'
     declared: 'ربات‌های اعلام‌شده'
   api_outcome:
-    ok: 'پاسخ داده شد'
-    client_error: 'رد شد'
-    limited: 'محدودیت نرخ'
+    ok: موفق
+    client_error: 'رد شده'
+    limited: 'محدود شده'
     server_error: ناموفق
   api_metric:
     calls: تماس‌ها
-    client_errors: 'رد شد'
-    limited: 'محدودیت نرخ'
+    client_errors: 'رد شده'
+    limited: 'محدود شده'
     server_errors: ناموفق
     cached: 'از کش'
-    average_ms: 'زمان متوسط'
+    average_ms: 'زمان میانگین'
     max_ms: طولانی‌ترین
-    clients: تماس‌گیرنده‌ها
+    clients: تماس‌گیرندگان
 
 ur:
   metric:
-    visitors: 'زیارت کرنے والے'
-    visits: زیارتیں
-    views: 'دیکھے گئے صفحات'
+    visitors: زائرین
+    visits: دورے
+    views: نظرات
   audience:
     human: لوگ
     suspect: 'مشتبہ روبوٹ'
     declared: 'اعلان کردہ روبوٹ'
   api_outcome:
-    ok: 'جواب دیا گیا'
-    client_error: 'انکار کر دیا'
-    limited: 'شرح محدود'
+    ok: کامیاب
+    client_error: 'انکار شدہ'
+    limited: 'حد تک پہنچ گیا'
     server_error: ناکام
   api_metric:
-    calls: کالیں
-    client_errors: 'انکار کر دیا'
-    limited: 'شرح محدود'
+    calls: کالز
+    client_errors: 'انکار شدہ'
+    limited: 'حد تک پہنچ گیا'
     server_errors: ناکام
     cached: 'کیچ سے'
-    average_ms: 'اوسط وقت'
-    max_ms: 'سب سے طویل'
+    average_ms: 'متوسط وقت'
+    max_ms: 'سب سے زیادہ وقت'
     clients: 'کال کرنے والے'
 
 ja:
   metric:
     visitors: 訪問者
-    visits: 訪問数
+    visits: 訪問
     views: ページビュー
   audience:
     human: 人
     suspect: 疑わしいロボット
     declared: 申告されたロボット
   api_outcome:
-    ok: 応答しました
-    client_error: 拒否されました
-    limited: レート制限
-    server_error: 失敗しました
+    ok: 成功
+    client_error: 拒否
+    limited: 制限
+    server_error: 失敗
   api_metric:
-    calls: コール数
-    client_errors: 拒否されました
-    limited: レート制限
-    server_errors: 失敗しました
+    calls: 呼び出し
+    client_errors: 拒否
+    limited: 制限
+    server_errors: 失敗
     cached: キャッシュから
     average_ms: 平均時間
     max_ms: 最長
@@ -218,68 +218,68 @@ ko:
   metric:
     visitors: 방문자
     visits: '방문 수'
-    views: '조회된 페이지'
+    views: '페이지 조회 수'
   audience:
     human: 사람
     suspect: '의심되는 로봇'
     declared: '신고된 로봇'
   api_outcome:
-    ok: 응답됨
+    ok: 성공
     client_error: 거부됨
-    limited: '요금 제한'
+    limited: 제한됨
     server_error: 실패
   api_metric:
     calls: 호출
     client_errors: 거부됨
-    limited: '요금 제한'
+    limited: 제한됨
     server_errors: 실패
     cached: 캐시에서
     average_ms: '평균 시간'
-    max_ms: 최대
+    max_ms: '최대 시간'
     clients: 호출자
 
 bn:
   metric:
-    visitors: ভিজিটরস
-    visits: ভিজিটস
-    views: 'পৃষ্ঠাসমূহ দেখা হয়েছে'
+    visitors: ভিজিটার
+    visits: ভিজিট
+    views: 'পৃষ্ঠার দর্শন'
   audience:
     human: মানুষ
     suspect: 'সন্দেহভাজন রোবট'
     declared: 'ঘোষিত রোবট'
   api_outcome:
-    ok: 'উত্তর দেওয়া হয়েছে'
-    client_error: 'অস্বীকার করা হয়েছে'
-    limited: 'হার সীমাবদ্ধ'
+    ok: সফল
+    client_error: অস্বীকারিত
+    limited: সীমাবদ্ধ
     server_error: ব্যর্থ
   api_metric:
-    calls: কলগুলো
-    client_errors: অস্বীকৃতি
-    limited: 'হার সীমাবদ্ধ'
+    calls: কল
+    client_errors: অস্বীকারিত
+    limited: সীমাবদ্ধ
     server_errors: ব্যর্থ
     cached: 'ক্যাশ থেকে'
-    average_ms: 'গড় সময়'
-    max_ms: 'সবচেয়ে দীর্ঘ'
+    average_ms: 'গড় সময়'
+    max_ms: 'সর্বোচ্চ সময়'
     clients: কলকারী
 
 th:
   metric:
-    visitors: ผู้เยี่ยมชม
+    visitors: ผู้เข้าชม
     visits: การเข้าชม
-    views: หน้าที่ถูกดู
+    views: หน้าที่ดู
   audience:
     human: ผู้คน
     suspect: หุ่นยนต์ที่น่าสงสัย
     declared: หุ่นยนต์ที่ระบุตัว
   api_outcome:
-    ok: ตอบกลับแล้ว
+    ok: สำเร็จ
     client_error: ถูกปฏิเสธ
-    limited: จำกัดอัตรา
+    limited: จำกัด
     server_error: ล้มเหลว
   api_metric:
     calls: การโทร
     client_errors: ถูกปฏิเสธ
-    limited: จำกัดอัตรา
+    limited: จำกัด
     server_errors: ล้มเหลว
     cached: จากแคช
     average_ms: เวลาเฉลี่ย
@@ -296,91 +296,91 @@ de:
     suspect: 'Verdächtige Roboter'
     declared: 'Deklarierte Roboter'
   api_outcome:
-    ok: 'Antwort gegeben'
+    ok: Erfolgreich
     client_error: Abgelehnt
-    limited: 'Rate begrenzt'
-    server_error: Fehlgeschlagen
+    limited: Begrenzt
+    server_error: Fehler
   api_metric:
-    calls: Anrufe
+    calls: Aufrufe
     client_errors: Abgelehnt
-    limited: 'Rate begrenzt'
-    server_errors: Fehlgeschlagen
+    limited: Begrenzt
+    server_errors: Fehler
     cached: 'Aus dem Cache'
     average_ms: 'Durchschnittliche Zeit'
-    max_ms: Längste
+    max_ms: Maximal
     clients: Anrufer
 
 fi:
   metric:
     visitors: Kävijät
-    visits: Vierailut
-    views: 'Näytetyt sivut'
+    visits: Käynnit
+    views: Sivunäyttökerrat
   audience:
     human: Ihmiset
     suspect: 'Epäillyt robotit'
     declared: 'Ilmoitetut robotit'
   api_outcome:
-    ok: Vastattu
-    client_error: Kielletty
-    limited: Pyyntörajoitus
-    server_error: Epäonnistui
+    ok: Hyväksytty
+    client_error: Hylätty
+    limited: Rajoitettu
+    server_error: Epäonnistunut
   api_metric:
     calls: Kutsut
-    client_errors: Kielletty
-    limited: Pyyntörajoitus
-    server_errors: Epäonnistui
+    client_errors: Hylätty
+    limited: Rajoitettu
+    server_errors: Epäonnistunut
     cached: Välimuistista
     average_ms: 'Keskimääräinen aika'
-    max_ms: Pisin
-    clients: Kutsujat
+    max_ms: Pisimmät
+    clients: Soittajat
 
 ru:
   metric:
     visitors: Посетители
-    visits: Визиты
-    views: 'Просмотренные страницы'
+    visits: Посещения
+    views: 'Просмотры страниц'
   audience:
     human: Люди
     suspect: 'Подозрительные роботы'
     declared: 'Заявленные роботы'
   api_outcome:
-    ok: 'Ответ дан'
+    ok: Сервис
     client_error: Отказано
-    limited: 'Превышен лимит'
+    limited: Лимитировано
     server_error: 'Ошибка сервера'
   api_metric:
     calls: Вызовы
     client_errors: Отказано
-    limited: 'Превышен лимит'
+    limited: Лимитировано
     server_errors: 'Ошибка сервера'
     cached: 'Из кэша'
     average_ms: 'Среднее время'
-    max_ms: Максимальное
-    clients: Абоненты
+    max_ms: 'Максимальное время'
+    clients: Звонящие
 
 pl:
   metric:
     visitors: Odwiedzający
     visits: Wizyty
-    views: 'Wyświetlone strony'
+    views: 'Wyświetlenia stron'
   audience:
     human: Ludzie
     suspect: 'Podejrzane roboty'
     declared: 'Zadeklarowane roboty'
   api_outcome:
-    ok: Odpowiedziano
-    client_error: Odmowa
-    limited: 'Ograniczenie liczby zapytań'
-    server_error: Błąd
+    ok: Zrealizowane
+    client_error: Odmowy
+    limited: Ograniczone
+    server_error: 'Błąd serwera'
   api_metric:
-    calls: Zgłoszenia
-    client_errors: Odmowa
-    limited: 'Ograniczenie liczby zapytań'
-    server_errors: Błąd
+    calls: Połączenia
+    client_errors: Odmowy
+    limited: Ograniczone
+    server_errors: 'Błąd serwera'
     cached: 'Z pamięci podręcznej'
     average_ms: 'Średni czas'
-    max_ms: Najdłuższy
-    clients: Dzwoniący
+    max_ms: 'Najdłuższy czas'
+    clients: Zadzwoniący
 
 es:
   metric:
@@ -392,138 +392,138 @@ es:
     suspect: 'Robots sospechosos'
     declared: 'Robots declarados'
   api_outcome:
-    ok: Respondido
-    client_error: Rechazado
-    limited: 'Limitado por tasa'
+    ok: Servido
+    client_error: Rechazados
+    limited: Limitados
     server_error: Fallido
   api_metric:
     calls: Llamadas
     client_errors: Rechazados
-    limited: 'Limitado por tasa'
-    server_errors: Fallidos
+    limited: Limitados
+    server_errors: Fallido
     cached: 'Desde caché'
-    average_ms: 'Tiempo promedio'
-    max_ms: 'Más largo'
+    average_ms: 'Tiempo medio'
+    max_ms: 'El más largo'
     clients: Llamantes
 
 it:
   metric:
     visitors: Visitatori
     visits: Visite
-    views: 'Pagine visualizzate'
+    views: 'Pagine viste'
   audience:
     human: Persone
     suspect: 'Robot sospetti'
     declared: 'Robot dichiarati'
   api_outcome:
-    ok: Risposto
-    client_error: Rifiutato
-    limited: 'Limite di frequenza'
+    ok: Servito
+    client_error: Rifiutati
+    limited: Limitati
     server_error: Fallito
   api_metric:
     calls: Chiamate
-    client_errors: Rifiutato
-    limited: 'Limite di frequenza'
+    client_errors: Rifiutati
+    limited: Limitati
     server_errors: Fallito
-    cached: 'Dalla cache'
+    cached: 'Dal cache'
     average_ms: 'Tempo medio'
-    max_ms: 'Più lungo'
+    max_ms: 'Il più lungo'
     clients: Chiamanti
 
 pt_BR:
   metric:
     visitors: Visitantes
     visits: Visitas
-    views: 'Páginas visualizadas'
+    views: 'Páginas vistas'
   audience:
     human: Pessoas
     suspect: 'Robôs suspeitos'
     declared: 'Robôs declarados'
   api_outcome:
-    ok: Respondido
-    client_error: Recusado
-    limited: 'Limite de taxa'
+    ok: Atendidos
+    client_error: Recusados
+    limited: Limitados
     server_error: Falhou
   api_metric:
     calls: Chamadas
-    client_errors: Recusado
-    limited: 'Limite de taxa'
+    client_errors: Recusados
+    limited: Limitados
     server_errors: Falhou
     cached: 'Do cache'
     average_ms: 'Tempo médio'
-    max_ms: 'Mais longo'
+    max_ms: 'O mais longo'
     clients: Chamadores
 
 tr:
   metric:
     visitors: Ziyaretçiler
     visits: Ziyaretler
-    views: 'Görüntülenen sayfalar'
+    views: 'Sayfa görüntülemeleri'
   audience:
     human: Kişiler
     suspect: 'Şüpheli robotlar'
     declared: 'Beyan edilen robotlar'
   api_outcome:
-    ok: Cevaplandı
+    ok: Başarılı
     client_error: Reddedildi
-    limited: 'Hız sınırlı'
+    limited: Sınırlı
     server_error: Başarısız
   api_metric:
-    calls: Aramalar
+    calls: Çağrılar
     client_errors: Reddedildi
-    limited: 'Hız sınırlı'
+    limited: Sınırlı
     server_errors: Başarısız
     cached: Önbellekten
     average_ms: 'Ortalama süre'
-    max_ms: 'En uzun'
+    max_ms: 'En uzun süre'
     clients: Arayanlar
 
 vi:
   metric:
     visitors: 'Khách truy cập'
     visits: 'Lượt truy cập'
-    views: 'Số trang đã xem'
+    views: 'Số trang xem'
   audience:
     human: Người
     suspect: 'Robot đáng ngờ'
     declared: 'Robot tự khai báo'
   api_outcome:
-    ok: 'Đã trả lời'
-    client_error: 'Từ chối'
-    limited: 'Bị giới hạn tần suất'
+    ok: 'Đã phục vụ'
+    client_error: 'Bị từ chối'
+    limited: 'Bị giới hạn'
     server_error: 'Thất bại'
   api_metric:
     calls: 'Cuộc gọi'
-    client_errors: 'Từ chối'
-    limited: 'Bị giới hạn tần suất'
+    client_errors: 'Bị từ chối'
+    limited: 'Bị giới hạn'
     server_errors: 'Thất bại'
-    cached: 'Từ bộ nhớ cache'
+    cached: 'Từ bộ nhớ đệm'
     average_ms: 'Thời gian trung bình'
-    max_ms: 'Dài nhất'
+    max_ms: 'Thời gian dài nhất'
     clients: 'Người gọi'
 
 id:
   metric:
     visitors: Pengunjung
     visits: Kunjungan
-    views: 'Halaman yang dilihat'
+    views: 'Halaman dilihat'
   audience:
     human: Orang
     suspect: 'Robot yang dicurigai'
     declared: 'Robot yang dideklarasikan'
   api_outcome:
-    ok: Dijawab
+    ok: Berhasil
     client_error: Ditolak
-    limited: 'Batasan kecepatan'
+    limited: Dibatasi
     server_error: Gagal
   api_metric:
     calls: Panggilan
     client_errors: Ditolak
-    limited: 'Batasan kecepatan'
+    limited: Dibatasi
     server_errors: Gagal
     cached: 'Dari cache'
-    average_ms: 'Waktu rata-rata'
-    max_ms: Terpanjang
+    average_ms: 'Rata-rata waktu'
+    max_ms: 'Paling lama'
     clients: Penelepon
 
 nl:
@@ -536,16 +536,16 @@ nl:
     suspect: 'Verdachte robots'
     declared: 'Aangegeven robots'
   api_outcome:
-    ok: Beantwoord
-    client_error: Geweigerd
-    limited: Snelheidsbeperking
+    ok: Geslaagd
+    client_error: Afgewezen
+    limited: Beperkt
     server_error: Mislukt
   api_metric:
     calls: Oproepen
-    client_errors: Geweigerd
-    limited: Snelheidsbeperking
+    client_errors: Afgewezen
+    limited: Beperkt
     server_errors: Mislukt
     cached: 'Uit cache'
     average_ms: 'Gemiddelde tijd'
-    max_ms: Langste
+    max_ms: 'Langste tijd'
     clients: Bellers

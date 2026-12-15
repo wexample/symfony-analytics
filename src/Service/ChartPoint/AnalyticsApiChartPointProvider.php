@@ -4,12 +4,12 @@ namespace Wexample\SymfonyAnalytics\Service\ChartPoint;
 
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Contracts\Translation\TranslatorInterface;
-use Wexample\SymfonyApi\Api\Attribute\Computed;
 use Wexample\SymfonyAnalytics\Class\AnalyticsPeriod;
 use Wexample\SymfonyAnalytics\Enum\AnalyticsApiOutcome;
 use Wexample\SymfonyAnalytics\Helper\AnalyticsChartHelper;
 use Wexample\SymfonyAnalytics\Service\AnalyticsAccessService;
 use Wexample\SymfonyAnalytics\Service\AnalyticsApiStatsService;
+use Wexample\SymfonyApi\Api\Attribute\Computed;
 use Wexample\SymfonyCharts\Helper\ChartPointHelper;
 use Wexample\SymfonyCharts\Interface\ChartPointProviderInterface;
 

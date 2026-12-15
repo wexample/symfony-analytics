@@ -7,7 +7,6 @@ use Symfony\Component\Routing\Attribute\Route;
 use Wexample\SymfonyAnalytics\Api\Dto\PublicAnalyticsApiBreakdownDto;
 use Wexample\SymfonyAnalytics\Api\Normalizer\Entity\AnalyticsApiBreakdown\DefaultAnalyticsApiBreakdownNormalizer;
 use Wexample\SymfonyAnalytics\Enum\AnalyticsApiDimension;
-use Wexample\SymfonyAnalytics\Service\AnalyticsAccessService;
 use Wexample\SymfonyAnalytics\Service\ComputedData\AnalyticsApiBreakdownComputedData;
 use Wexample\SymfonyApi\Api\Attribute\ApiAccess;
 use Wexample\SymfonyApi\Api\Attribute\ApiResponseData;

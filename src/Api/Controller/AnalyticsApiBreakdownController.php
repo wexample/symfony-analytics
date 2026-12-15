@@ -3,14 +3,12 @@
 namespace Wexample\SymfonyAnalytics\Api\Controller;
 
 use Symfony\Component\HttpFoundation\Request;
-use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 use Symfony\Component\Routing\Attribute\Route;
 use Wexample\SymfonyAnalytics\Api\Dto\PublicAnalyticsApiBreakdownDto;
 use Wexample\SymfonyAnalytics\Api\Normalizer\Entity\AnalyticsApiBreakdown\DefaultAnalyticsApiBreakdownNormalizer;
-use Wexample\SymfonyAnalytics\Class\AnalyticsPeriod;
 use Wexample\SymfonyAnalytics\Enum\AnalyticsApiDimension;
 use Wexample\SymfonyAnalytics\Service\AnalyticsAccessService;
-use Wexample\SymfonyAnalytics\Service\AnalyticsApiStatsService;
+use Wexample\SymfonyAnalytics\Service\ComputedData\AnalyticsApiBreakdownComputedData;
 use Wexample\SymfonyApi\Api\Attribute\ApiAccess;
 use Wexample\SymfonyApi\Api\Attribute\ApiResponseData;
 use Wexample\SymfonyApi\Api\Attribute\QueryOption\LengthQueryOption;
@@ -19,6 +17,7 @@ use Wexample\SymfonyApi\Api\Attribute\QueryOption\SortQueryOption;
 use Wexample\SymfonyApi\Api\Attribute\QueryOption\StringQueryOption;
 use Wexample\SymfonyApi\Api\Class\ApiResponse;
 use Wexample\SymfonyApi\Api\Controller\AbstractApiController;
+use Wexample\SymfonyApi\Service\ComputedDataService;
 use Wexample\SymfonyHelpers\Controller\AbstractController;
 
 /**
@@ -49,20 +48,11 @@ class AnalyticsApiBreakdownController extends AbstractApiController
     #[ApiResponseData(PublicAnalyticsApiBreakdownDto::class, paginated: true)]
     public function list(
         Request $request,
-        AnalyticsAccessService $access,
-        AnalyticsApiStatsService $stats,
+        AnalyticsApiBreakdownComputedData $breakdown,
+        ComputedDataService $computed,
         DefaultAnalyticsApiBreakdownNormalizer $normalizer,
     ): ApiResponse {
-        $access->denyUnlessGranted();
-
-        $dimension = AnalyticsApiDimension::tryFrom((string) self::getQueryOptionValue($request, self::QUERY_OPTION_DIMENSION, 'total'))
-            ?? throw new BadRequestHttpException('Unknown `dimension`.');
-        $period = AnalyticsPeriod::fromQuery(
-            (string) self::getQueryOptionValue($request, self::QUERY_OPTION_FROM, ''),
-            (string) self::getQueryOptionValue($request, self::QUERY_OPTION_TO, '')
-        );
-
-        [$pagination, $page] = self::applyQueryOptionsToList($request, $stats->getBreakdown($dimension, $period));
+        [$pagination, $page] = self::applyQueryOptionsToList($request, $computed->provide($breakdown, $request));
 
         return self::apiResponsePaginated($pagination, $normalizer->normalizeCollection($page));
     }

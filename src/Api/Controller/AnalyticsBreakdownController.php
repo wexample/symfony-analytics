@@ -3,15 +3,10 @@
 namespace Wexample\SymfonyAnalytics\Api\Controller;
 
 use Symfony\Component\HttpFoundation\Request;
-use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 use Symfony\Component\Routing\Attribute\Route;
 use Wexample\SymfonyAnalytics\Api\Dto\PublicAnalyticsBreakdownDto;
 use Wexample\SymfonyAnalytics\Api\Normalizer\Entity\AnalyticsBreakdown\DefaultAnalyticsBreakdownNormalizer;
-use Wexample\SymfonyAnalytics\Class\AnalyticsPeriod;
-use Wexample\SymfonyAnalytics\Enum\AnalyticsAudienceView;
-use Wexample\SymfonyAnalytics\Enum\AnalyticsDimension;
-use Wexample\SymfonyAnalytics\Service\AnalyticsAccessService;
-use Wexample\SymfonyAnalytics\Service\AnalyticsStatsService;
+use Wexample\SymfonyAnalytics\Service\ComputedData\AnalyticsBreakdownComputedData;
 use Wexample\SymfonyApi\Api\Attribute\ApiAccess;
 use Wexample\SymfonyApi\Api\Attribute\ApiResponseData;
 use Wexample\SymfonyApi\Api\Attribute\QueryOption\LengthQueryOption;
@@ -20,6 +15,7 @@ use Wexample\SymfonyApi\Api\Attribute\QueryOption\SortQueryOption;
 use Wexample\SymfonyApi\Api\Attribute\QueryOption\StringQueryOption;
 use Wexample\SymfonyApi\Api\Class\ApiResponse;
 use Wexample\SymfonyApi\Api\Controller\AbstractApiController;
+use Wexample\SymfonyApi\Service\ComputedDataService;
 use Wexample\SymfonyHelpers\Controller\AbstractController;
 
 /**
@@ -53,22 +49,11 @@ class AnalyticsBreakdownController extends AbstractApiController
     #[ApiResponseData(PublicAnalyticsBreakdownDto::class, paginated: true)]
     public function list(
         Request $request,
-        AnalyticsAccessService $access,
-        AnalyticsStatsService $stats,
+        AnalyticsBreakdownComputedData $breakdown,
+        ComputedDataService $computed,
         DefaultAnalyticsBreakdownNormalizer $normalizer,
     ): ApiResponse {
-        $access->denyUnlessGranted();
-
-        $dimension = AnalyticsDimension::tryFrom((string) self::getQueryOptionValue($request, self::QUERY_OPTION_DIMENSION, 'total'))
-            ?? throw new BadRequestHttpException('Unknown `dimension`.');
-        $view = AnalyticsAudienceView::tryFrom((string) self::getQueryOptionValue($request, self::QUERY_OPTION_AUDIENCE, AnalyticsAudienceView::HUMANS->value))
-            ?? throw new BadRequestHttpException('Unknown `audience`.');
-        $period = AnalyticsPeriod::fromQuery(
-            (string) self::getQueryOptionValue($request, self::QUERY_OPTION_FROM, ''),
-            (string) self::getQueryOptionValue($request, self::QUERY_OPTION_TO, '')
-        );
-
-        [$pagination, $page] = self::applyQueryOptionsToList($request, $stats->getBreakdown($dimension, $period, $view->getAudiences()));
+        [$pagination, $page] = self::applyQueryOptionsToList($request, $computed->provide($breakdown, $request));
 
         return self::apiResponsePaginated($pagination, $normalizer->normalizeCollection($page));
     }

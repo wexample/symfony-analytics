@@ -47,6 +47,25 @@ final readonly class AnalyticsPeriod
         return $period;
     }
 
+    /**
+     * The period as computed data keeps it (ComputedDataInterface): its days,
+     * the last thirty resolved — the same request tomorrow is another period.
+     *
+     * @return array{from: string, to: string}
+     */
+    public function toParameters(): array
+    {
+        return ['from' => $this->from->format('Y-m-d'), 'to' => $this->to->format('Y-m-d')];
+    }
+
+    /**
+     * @param array{from: string, to: string} $parameters
+     */
+    public static function fromParameters(array $parameters): self
+    {
+        return self::fromQuery($parameters['from'], $parameters['to']);
+    }
+
     public function isDaily(): bool
     {
         return (int) $this->from->diff($this->to)->format('%a') <= self::DAILY_MAX_DAYS;

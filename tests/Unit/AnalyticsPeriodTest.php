@@ -21,6 +21,15 @@ class AnalyticsPeriodTest extends TestCase
         $this->assertFalse(AnalyticsPeriod::fromQuery('2026-01-01', '2027-01-01')->isDaily());
     }
 
+    public function testItsParametersAreItsDaysTheLastThirtyResolved(): void
+    {
+        $period = AnalyticsPeriod::fromQuery(null, null);
+        $parameters = $period->toParameters();
+
+        $this->assertSame($period->getKey(), $parameters['from'] . '/' . $parameters['to']);
+        $this->assertSame($period->getKey(), AnalyticsPeriod::fromParameters($parameters)->getKey());
+    }
+
     public function testABadPeriodIsRefused(): void
     {
         foreach ([['2026-13-01', '2026-12-01'], ['2026-10-02', '2026-10-01'], ['2026-10-01', null]] as [$from, $to]) {

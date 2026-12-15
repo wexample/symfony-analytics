@@ -5,6 +5,7 @@ namespace Wexample\SymfonyAnalytics\Service\ChartPoint;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 use Symfony\Contracts\Translation\TranslatorInterface;
+use Wexample\SymfonyApi\Api\Attribute\Computed;
 use Wexample\SymfonyAnalytics\Class\AnalyticsPeriod;
 use Wexample\SymfonyAnalytics\Entity\AnalyticsBreakdown;
 use Wexample\SymfonyAnalytics\Enum\AnalyticsAudienceView;
@@ -21,6 +22,7 @@ use Wexample\SymfonyCharts\Interface\ChartPointProviderInterface;
  * visit. The categories are ISO 3166-1 alpha-2 codes, which the map names in
  * the page's language.
  */
+#[Computed(maxAge: 300, stale: 3600, defer: true, retryAfter: 1)]
 class AnalyticsCountriesChartPointProvider implements ChartPointProviderInterface
 {
     private const string METRIC = 'WexampleSymfonyAnalyticsBundle.common.analytics::metric.';
@@ -37,17 +39,31 @@ class AnalyticsCountriesChartPointProvider implements ChartPointProviderInterfac
         return 'analytics-countries';
     }
 
-    public function getPoints(Request $request): iterable
+    public function getParameters(Request $request): array
     {
-        $this->access->denyUnlessGranted();
-
         $view = AnalyticsAudienceView::tryFrom((string) ($request->query->get('scope') ?: AnalyticsAudienceView::HUMANS->value))
             ?? throw new BadRequestHttpException('`scope` is one of humans, robots, all.');
+
+        return [
+            ...AnalyticsPeriod::fromQuery($request->query->get('from'), $request->query->get('to'))->toParameters(),
+            'view' => $view->value,
+            'locale' => $request->getLocale(),
+        ];
+    }
+
+    public function denyUnlessGranted(array $parameters): void
+    {
+        $this->access->denyUnlessGranted();
+    }
+
+    public function compute(array $parameters): iterable
+    {
+        $view = AnalyticsAudienceView::from($parameters['view']);
         $metric = AnalyticsAudienceView::HUMANS === $view ? 'visits' : 'views';
 
         $lines = $this->stats->getBreakdown(
             AnalyticsDimension::COUNTRY,
-            AnalyticsPeriod::fromQuery($request->query->get('from'), $request->query->get('to')),
+            AnalyticsPeriod::fromParameters($parameters),
             $view->getAudiences()
         );
 
@@ -56,7 +72,7 @@ class AnalyticsCountriesChartPointProvider implements ChartPointProviderInterfac
             $metric,
             array_map(static fn (AnalyticsBreakdown $line): string => $line->getDimensionKey(), $lines),
             array_map(static fn (AnalyticsBreakdown $line): int => 'visits' === $metric ? $line->getVisits() : $line->getViews(), $lines),
-            $this->translator->trans(self::METRIC . $metric),
+            $this->translator->trans(self::METRIC . $metric, [], null, $parameters['locale']),
         );
     }
 }

@@ -4,6 +4,7 @@ namespace Wexample\SymfonyAnalytics\Service\ChartPoint;
 
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Contracts\Translation\TranslatorInterface;
+use Wexample\SymfonyApi\Api\Attribute\Computed;
 use Wexample\SymfonyAnalytics\Class\AnalyticsPeriod;
 use Wexample\SymfonyAnalytics\Enum\AnalyticsApiOutcome;
 use Wexample\SymfonyAnalytics\Helper\AnalyticsChartHelper;
@@ -16,6 +17,7 @@ use Wexample\SymfonyCharts\Interface\ChartPointProviderInterface;
  * The calls to the api along the period, a series per outcome to stack:
  * answered, refused, stopped by a limit, failed.
  */
+#[Computed(maxAge: 300, stale: 3600, defer: true, retryAfter: 1)]
 class AnalyticsApiChartPointProvider implements ChartPointProviderInterface
 {
     private const string DOMAIN = 'WexampleSymfonyAnalyticsBundle.common.analytics::api_outcome.';
@@ -32,13 +34,24 @@ class AnalyticsApiChartPointProvider implements ChartPointProviderInterface
         return 'analytics-api';
     }
 
-    public function getPoints(Request $request): iterable
+    public function getParameters(Request $request): array
+    {
+        return [
+            ...AnalyticsPeriod::fromQuery($request->query->get('from'), $request->query->get('to'))->toParameters(),
+            'locale' => $request->getLocale(),
+        ];
+    }
+
+    public function denyUnlessGranted(array $parameters): void
     {
         $this->access->denyUnlessGranted();
+    }
 
-        $period = AnalyticsPeriod::fromQuery($request->query->get('from'), $request->query->get('to'));
+    public function compute(array $parameters): iterable
+    {
+        $period = AnalyticsPeriod::fromParameters($parameters);
         $series = $this->stats->getSeries($period);
-        $categories = AnalyticsChartHelper::getCategories($period, array_keys($series), $request->getLocale());
+        $categories = AnalyticsChartHelper::getCategories($period, array_keys($series), $parameters['locale']);
         $points = [];
 
         foreach (AnalyticsApiOutcome::cases() as $outcome) {
@@ -47,7 +60,7 @@ class AnalyticsApiChartPointProvider implements ChartPointProviderInterface
                 $outcome->value,
                 $categories,
                 array_column($series, $outcome->value),
-                $this->translator->trans(self::DOMAIN . $outcome->value),
+                $this->translator->trans(self::DOMAIN . $outcome->value, [], null, $parameters['locale']),
                 $outcome->getColor()
             )];
         }

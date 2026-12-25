@@ -1,7 +1,7 @@
 {
   "name": "wexample/symfony-analytics",
   "description": "The audience of a site, counted on the server without cookies: visitors, visits, where they come from, where they are",
-  "version": "8.0.4",
+  "version": "9.0.0",
   "type": "library",
   "license": "MIT",
   "autoload": {
@@ -27,11 +27,11 @@
     "matomo/device-detector": "^6.5",
     "symfony/security-bundle": "^7.4 || ^8.0",
     "symfony/uid": "^7.4 || ^8.0",
-    "wexample/php-pseudocode": ">=3.1.0",
-    "wexample/symfony-api": ">=27.0.0",
-    "wexample/symfony-charts": ">=7.0.0",
-    "wexample/symfony-geo": ">=10.0.0",
-    "wexample/symfony-helpers": ">=20.1.0",
+    "wexample/php-pseudocode": ">=3.2.0",
+    "wexample/symfony-api": ">=28.0.0",
+    "wexample/symfony-charts": ">=8.0.0",
+    "wexample/symfony-geo": ">=11.0.0",
+    "wexample/symfony-helpers": ">=21.0.0",
     "wexample/symfony-pseudocode": ">=4.0.2"
   },
   "require-dev": {

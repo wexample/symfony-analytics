@@ -102,7 +102,8 @@ final class TrafficOriginHelper
     {
         $host = is_string($url) ? parse_url($url, PHP_URL_HOST) : null;
 
-        return is_string($host) && '' !== $host ? preg_replace('/^www\./', '', strtolower($host)) : null;
+        // Cut as the keyword and the campaign are: a page view keeps 255 characters of it.
+        return is_string($host) && '' !== $host ? mb_substr(preg_replace('/^www\./', '', strtolower($host)), 0, 255) : null;
     }
 
     private static function matches(string $host, string $suffix): bool

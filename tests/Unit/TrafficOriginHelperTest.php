@@ -57,4 +57,12 @@ class TrafficOriginHelperTest extends TestCase
         $this->assertSame('october', $campaign->campaign);
         $this->assertSame('ds', $campaign->keyword);
     }
+
+    public function testAReferrerHostLongerThanItsColumnIsCutToFitIt(): void
+    {
+        $origin = TrafficOriginHelper::read('http://' . str_repeat('a', 300) . '/', [], self::HOST);
+
+        $this->assertSame(TrafficSource::REFERRAL, $origin->source);
+        $this->assertSame(str_repeat('a', 255), $origin->referrerHost);
+    }
 }

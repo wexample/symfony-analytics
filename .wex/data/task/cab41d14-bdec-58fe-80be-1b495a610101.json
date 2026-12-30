@@ -1,0 +1,9 @@
+{
+    "title": "API : mesure, plafonds anonymes, cache",
+    "status": "open",
+    "content": "# API : mesure, plafonds anonymes, cache\n\nOpened: 2026-11-20\nUpdated: 2026-11-20\n\nObjectif (opérateur) : API publique gratuite correctement plafonnée, puis payante (calculs, quotas). Speech d'abord.\n\n## Fait (20/11)\n\n1. [x] Mesure (symfony-analytics `ac64fbd`, ds `4a4ea3a`, symfony-api-mcp `c882c68`) : `analytics_api_day` (jour × route ou `mcp:<outil>` × client × statut × cache, durées somme/max), `analytics_api_slot` (5 min), section API de la page Audience, tuile « appels de la dernière heure ». Migrations speech `Version20261120084312`, portfolio `Version20261120084326`.\n2. [x] Plafonds (symfony-api `731d63c`) : `anonymous_rate_limit` par adresse (60/min, 2000/jour par défaut), `rate_limit_plans` + `ApiRateLimitPlanHolderInterface`, en-têtes X-RateLimit-*, 429 + Retry-After. Testé (unitaire).\n3. [x] Cache (symfony-api `60456db`, `perf` suivant) : `#[ApiCache(maxAge, entities)]` → Cache-Control public/privé, ETag/304, cache serveur pour l'anonyme, invalidation au flush Doctrine des entités déclarées ; `_api_cache` = hit|miss. Posé sur les deux routes People de speech (`c2ba232`). Testé (unitaire + jeton local révoqué).\n\n## Reste\n\n- [ ] Opérateur : ouvrir `/api/` au public dans `security.yaml` de speech (aujourd'hui ROLE_ADMIN), installer/publier les versions (analytics-ds exige l'analytics à jour, analytics lit `_api_cache` de symfony-api récent).\n- [ ] Traductions des nouveaux libellés (en/fr écrits).\n- [ ] Plus tard : comptage de facturation (quotas mensuels) hors analytics, plans `free`/`paid` réels via `ApiRateLimitPlanHolderInterface` sur l'entité User.",
+    "author": "agent:assistant",
+    "date_created": "2026-11-20",
+    "date_updated": "2026-11-20",
+    "journal_id": "1992031b0de0"
+}

@@ -20,7 +20,7 @@ services:
             $secret: '%kernel.secret%'
 
     Wexample\SymfonyAnalytics\:
-        resource: '../../{Command,EventSubscriber,Repository,Service}'
+        resource: '../../{Command,EventSubscriber,Repository,Security,Service}'
 
     Wexample\SymfonyAnalytics\Api\Controller\:
         resource: '../../Api/Controller/*'

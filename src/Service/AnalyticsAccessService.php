@@ -21,12 +21,17 @@ class AnalyticsAccessService
         return $this->accessRole;
     }
 
+    public function isGranted(): bool
+    {
+        return $this->security->isGranted($this->accessRole);
+    }
+
     /**
      * @throws AccessDeniedException for anyone else
      */
     public function denyUnlessGranted(): void
     {
-        if (! $this->security->isGranted($this->accessRole)) {
+        if (! $this->isGranted()) {
             throw new AccessDeniedException();
         }
     }
